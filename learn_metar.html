@@ -7,6 +7,7 @@
   <link rel="icon" type="image/x-icon" href="favicon2.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
                     /* Custom styles */
@@ -165,6 +166,110 @@
     pre { background:#eef2ff; padding: .6rem; border-radius:.4rem; white-space: pre-wrap; word-break: break-word; }
     .card { border-radius:.6rem; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace; }
+
+    /* ===== EDU DESIGN SYSTEM ===== */
+    :root {
+      --edu-bg: #f0f4f8; --edu-surface: #ffffff; --edu-primary: #1b1b53; --edu-accent: #2563eb;
+      --edu-green: #059669; --edu-amber: #d97706; --edu-mono-bg: #1e293b; --edu-mono-fg: #e2e8f0;
+      --edu-muted: #64748b; --edu-border: #e2e8f0;
+    }
+
+    /* 1. BODY */
+    body {
+      background-color: #f0f4f8;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    /* 2. HERO HEADER */
+    .edu-hero {
+      background: linear-gradient(135deg, #1b1b53 0%, #2563eb 100%) !important;
+      border-radius: 16px !important;
+      padding: 2.5rem 2rem !important;
+      margin: 1rem 0 1.5rem !important;
+      border: none !important;
+      backdrop-filter: none !important;
+    }
+    .edu-hero .hero {
+      background: rgba(255,255,255,0.12) !important;
+      border-radius: 12px !important;
+      padding: 1.5rem 2rem !important;
+      backdrop-filter: blur(4px) !important;
+    }
+
+    /* 3. SECTION TITLES */
+    .section-title {
+      background: #f0f6ff !important;
+      border-left: 4px solid #2563eb !important;
+      border-bottom: none !important;
+      display: block !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 4px;
+      margin-bottom: 1.25rem !important;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1b1b53;
+    }
+
+    /* 4. CARDS */
+    .card {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+      background: #ffffff !important;
+    }
+    .card:hover { transform: none !important; }
+    .card-body { padding: 1.5rem !important; }
+
+    /* 5. PRE / CODE */
+    pre {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-radius: 8px !important;
+      padding: 1.25rem !important;
+      font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+      font-size: 0.84rem !important;
+      border: none !important;
+    }
+    code {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.88em;
+    }
+
+    /* 6. TABLES */
+    .table thead th {
+      background: #1b1b53 !important;
+      color: white !important;
+      padding: 0.7rem 1rem;
+    }
+    .table tbody tr:nth-child(even) { background: #f8fafc; }
+    .table td, .table th { padding: 0.6rem 1rem !important; vertical-align: middle; }
+    .table-responsive { border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; }
+
+    /* 8. LISTS */
+    .card-body ul li, .card-body ol li { line-height: 1.8; margin-bottom: 0.3rem; }
+
+    /* 11. PRE LABEL */
+    .edu-pre-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 12. MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .card-body { padding: 1rem !important; }
+      h2.section-title { font-size: 1rem !important; }
+      pre { font-size: 0.78rem !important; }
+    }
     </style>
 </head>
 
@@ -1435,6 +1540,75 @@ RF00.8/003.0</pre>
             
             return false; // Prevent default link behavior
         }
+
+        // ===== EDU UI ENHANCEMENTS =====
+
+        // 2. Add edu-hero class to header
+        document.querySelector('header').classList.add('edu-hero');
+
+        // 9. Progress bar
+        (function() {
+          var bar = document.createElement('div');
+          bar.id = 'edu-progress-bar';
+          bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:#2563eb;z-index:10000;transition:width 0.1s linear';
+          document.body.insertBefore(bar, document.body.firstChild);
+          window.addEventListener('scroll', function() {
+            var pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
+            bar.style.width = pct + '%';
+          });
+        })();
+
+        // 10. Back-to-top button
+        (function() {
+          var btn = document.createElement('button');
+          btn.id = 'edu-top-btn';
+          btn.innerHTML = '&#8593;';
+          btn.style.cssText = 'position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1b1b53;color:white;border:none;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);opacity:0;transition:opacity 0.3s;z-index:9999';
+          btn.onclick = function() { window.scrollTo({top:0,behavior:'smooth'}); };
+          document.body.appendChild(btn);
+          window.addEventListener('scroll', function() {
+            btn.style.opacity = window.scrollY > 300 ? '1' : '0';
+          });
+        })();
+
+        // 11. Exercise/Decode pre labels
+        (function() {
+          var sections = ['encode-decode', 'exercises', 'examples'];
+          sections.forEach(function(id) {
+            var sec = document.getElementById(id);
+            if (!sec) return;
+            sec.querySelectorAll('pre').forEach(function(pre) {
+              var label = document.createElement('div');
+              label.className = 'edu-pre-label';
+              label.textContent = '\uD83D\uDCCB EXERCISE / DECODE';
+              pre.parentNode.insertBefore(label, pre);
+            });
+          });
+        })();
+
+        // 13. Present weather table first-column badge
+        (function() {
+          var sec = document.getElementById('present-weather');
+          if (!sec) return;
+          sec.querySelectorAll('table tbody tr').forEach(function(row) {
+            var td = row.querySelector('td:first-child');
+            if (!td) return;
+            var text = td.textContent.trim();
+            td.innerHTML = '<span style="background:#eff6ff;color:#1d4ed8;border-radius:4px;padding:1px 7px;font-weight:600;font-family:JetBrains Mono,monospace">' + text + '</span>';
+          });
+        })();
+
+        // 15. Trend format pre label
+        (function() {
+          var sec = document.getElementById('trend-forecasts');
+          if (!sec) return;
+          var pre = sec.querySelector('pre');
+          if (!pre) return;
+          var label = document.createElement('div');
+          label.className = 'edu-pre-label';
+          label.textContent = '\uD83D\uDCE1 TREND EXAMPLE';
+          pre.parentNode.insertBefore(label, pre);
+        })();
         </script>
     <script src="auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  

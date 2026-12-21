@@ -7,6 +7,7 @@
   <link rel="icon" type="image/x-icon" href="favicon2.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
                     /* Custom styles */
@@ -19,6 +20,13 @@
       --success-color: #28a745;
       --info-color: #17a2b8;
       --danger-color: #dc3545;
+      --edu-primary: #1b1b53;
+      --edu-accent: #2563eb;
+      --edu-bg: #f0f4f8;
+      --edu-mono-bg: #1e293b;
+      --edu-mono-fg: #e2e8f0;
+      --edu-border: #e2e8f0;
+      --edu-muted: #64748b;
     }
     
         body {
@@ -153,7 +161,191 @@
     .section-title { background:#eef2ff; border-bottom:3px solid var(--accent); display:inline-block; padding-bottom:.35rem; margin-bottom:1rem; }
     .card { border-radius:.6rem; margin-bottom:1.25rem; }
     pre { background:#eef2ff; padding:.75rem; border-radius:.4rem; white-space:pre-wrap; word-break:break-word; }
-    </style>
+
+    /* =====================================================
+       EDU DESIGN SYSTEM — TAF (appended, do not modify above)
+       ===================================================== */
+
+    /* 16. Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* 1. Body typography */
+    body {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #111827;
+    }
+
+    /* 2. Hero header */
+    .edu-hero {
+      background: linear-gradient(135deg, #1b1b53 0%, #2563eb 100%) !important;
+      border-radius: 16px !important;
+      padding: 2.5rem 2rem !important;
+      margin: 1rem 0 1.5rem !important;
+      box-shadow: 0 4px 20px rgba(27,27,83,0.3) !important;
+      backdrop-filter: none !important;
+    }
+    .edu-hero .hero {
+      background: rgba(255,255,255,0.1) !important;
+      border-radius: 10px !important;
+      padding: 1.5rem !important;
+    }
+    .edu-hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+    .edu-hero .lead {
+      opacity: 0.9;
+      font-size: 1.05rem;
+    }
+
+    /* 3. Section titles */
+    .section-title {
+      background: #f0f6ff !important;
+      border-left: 4px solid #2563eb !important;
+      border-bottom: none !important;
+      display: block !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 4px;
+      margin-bottom: 1.25rem !important;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1b1b53 !important;
+    }
+
+    /* 4. Cards */
+    .card {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 12px !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+      background: #ffffff !important;
+      margin-bottom: 1.5rem !important;
+    }
+    .card:hover {
+      transform: none !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    }
+    .card-body {
+      padding: 1.5rem !important;
+    }
+
+    /* 5. Change indicator card headers */
+    .card-header.bg-primary {
+      background: #1b1b53 !important;
+      border-radius: 12px 12px 0 0 !important;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.85rem 1.25rem;
+    }
+    .card-header.bg-warning {
+      background: #d97706 !important;
+      color: white !important;
+      border-radius: 12px 12px 0 0 !important;
+      font-weight: 700;
+    }
+    .card-header.bg-info {
+      background: #0369a1 !important;
+      border-radius: 12px 12px 0 0 !important;
+      font-weight: 700;
+    }
+
+    /* BECMG card */
+    .edu-card-becmg {
+      border-left: 5px solid #2563eb !important;
+      border-top: none !important;
+    }
+    .edu-card-becmg .card-body {
+      background: #f0f6ff;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* TEMPO card */
+    .edu-card-tempo {
+      border-left: 5px solid #d97706 !important;
+    }
+    .edu-card-tempo .card-body {
+      background: #fffbeb;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* PROB card */
+    .edu-card-prob {
+      border-left: 5px solid #0369a1 !important;
+    }
+    .edu-card-prob .card-body {
+      background: #f0f9ff;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* 6. Pre/code blocks */
+    pre {
+      background: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-radius: 8px !important;
+      padding: 1.25rem !important;
+      font-family: 'JetBrains Mono', 'Courier New', monospace !important;
+      font-size: 0.84rem !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+    }
+    code {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.88em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* 9. Lists */
+    .card-body ul, .card-body ol { padding-left: 1.5rem; }
+    .card-body li { line-height: 1.8; margin-bottom: 0.3rem; }
+    .card-body li strong:first-child {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+    }
+
+    /* 10. Key point callouts */
+    .edu-keypoint {
+      background: #f0fdf4;
+      border-left: 4px solid #059669;
+      border-radius: 0 8px 8px 0;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      color: #064e3b;
+    }
+
+    /* 11. Decoded list tags */
+    .edu-tag-tempo,
+    .card-body li strong.edu-tag-tempo {
+      background: #fef3c7;
+      color: #92400e;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.85em;
+    }
+    .edu-tag-becmg,
+    .card-body li strong.edu-tag-becmg {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 0.85em;
+    }
+
+    /* 15. Mobile */
+    @media (max-width: 768px) {
+      .edu-hero { padding: 1.5rem 1rem !important; }
+      .edu-hero h1 { font-size: 1.5rem !important; }
+      .card-body { padding: 1rem !important; }
+      pre { font-size: 0.78rem !important; }
+    }
+  </style>
 </head>
 
 <body>
@@ -222,7 +414,7 @@ TAF CCCC YYGGggZ DDHH/DDHH dddff(f)KT VVVV w'w' NsNsNshshshs ...
           <li><strong>DDHH/DDHH</strong> — Validity period (day/hour to day/hour)</li>
           <li><strong>dddffKT</strong> — Wind direction (° true) and speed (knots)</li>
           <li><strong>VVVV</strong> — Visibility (in meters or 9999 for ≥10km)</li>
-          <li><strong>w’w’</strong> — Weather phenomena (e.g. RA = rain, FG = fog)</li>
+          <li><strong>w'w'</strong> — Weather phenomena (e.g. RA = rain, FG = fog)</li>
           <li><strong>NsNsNshshshs</strong> — Cloud amount, type, and height</li>
           <li>Optional modifiers such as <strong>BECMG, TEMPO, PROB</strong> describe changes.</li>
         </ul>
@@ -387,6 +579,94 @@ TAF HKRE 220500Z 2206/2306 06012KT 9999 SCT020 BKN100
             }, 500);
             
             return false; // Prevent default link behavior
+        }
+
+        /* =====================================================
+           EDU ENHANCEMENTS — TAF (new JS, appended)
+           ===================================================== */
+
+        // 2. Hero header class
+        document.querySelector('header').classList.add('edu-hero');
+
+        // 5. Change indicator cards — add accent classes
+        document.querySelectorAll('.card').forEach(function(card) {
+          var hdr = card.querySelector('.card-header');
+          if (!hdr) return;
+          var txt = hdr.textContent.trim();
+          if (txt.indexOf('BECMG') !== -1) {
+            card.classList.add('edu-card-becmg');
+          } else if (txt.indexOf('TEMPO') !== -1 && txt.indexOf('PROB') === -1) {
+            card.classList.add('edu-card-tempo');
+          } else if (txt.indexOf('PROB') !== -1 || hdr.classList.contains('bg-info')) {
+            card.classList.add('edu-card-prob');
+          }
+        });
+
+        // 7. TAF FORMAT label before #structure pre
+        var structPre = document.querySelector('#structure pre');
+        if (structPre) {
+          var lbl = document.createElement('div');
+          lbl.textContent = '📡 TAF FORMAT';
+          lbl.style.cssText = 'font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;margin-bottom:0.4rem;';
+          structPre.parentNode.insertBefore(lbl, structPre);
+        }
+
+        // 8. FULL TAF EXAMPLE label before #example pre
+        var examplePre = document.querySelector('#example pre');
+        if (examplePre) {
+          var lbl2 = document.createElement('div');
+          lbl2.textContent = '📋 FULL TAF EXAMPLE';
+          lbl2.style.cssText = 'font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#64748b;margin-bottom:0.4rem;';
+          examplePre.parentNode.insertBefore(lbl2, examplePre);
+        }
+
+        // 10. Key point callouts
+        document.querySelectorAll('.card-body p').forEach(function(p) {
+          var strong = p.querySelector('strong');
+          if (strong && strong === p.firstElementChild && strong.textContent.trim() === 'Key point:') {
+            p.classList.add('edu-keypoint');
+          }
+        });
+
+        // 11. Decoded list tags in #example
+        var exampleUl = document.querySelector('#example ul');
+        if (exampleUl) {
+          exampleUl.querySelectorAll('li strong').forEach(function(s) {
+            var t = s.textContent.trim();
+            if (t === 'TEMPO') {
+              s.classList.add('edu-tag-tempo');
+            } else if (t === 'BECMG') {
+              s.classList.add('edu-tag-becmg');
+            } else if (t.indexOf('PROB') !== -1) {
+              s.classList.add('edu-tag-tempo');
+            }
+          });
+        }
+
+        // 12. Progress bar
+        var pb = document.createElement('div');
+        pb.id = 'edu-pb';
+        pb.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:#2563eb;z-index:10000;transition:width 0.1s';
+        document.body.prepend(pb);
+        window.addEventListener('scroll', function() {
+          pb.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+        });
+
+        // 13. Back-to-top button
+        var btn = document.createElement('button');
+        btn.innerHTML = '↑';
+        btn.title = 'Back to top';
+        btn.style.cssText = 'position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1b1b53;color:white;border:none;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);opacity:0;transition:opacity 0.3s;z-index:9999';
+        btn.onclick = function() { window.scrollTo({top: 0, behavior: 'smooth'}); };
+        document.body.append(btn);
+        window.addEventListener('scroll', function() {
+          btn.style.opacity = window.scrollY > 300 ? '1' : '0';
+        });
+
+        // 14. #intro card top border
+        var introCard = document.querySelector('#intro .card');
+        if (introCard) {
+          introCard.style.borderTop = '4px solid #1b1b53';
         }
         </script>
     <script src="auth.js"></script>

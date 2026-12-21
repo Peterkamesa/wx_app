@@ -7,6 +7,7 @@
   <link rel="icon" type="image/x-icon" href="favicon2.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 
   <style>
                     /* Custom styles */
@@ -282,6 +283,78 @@
     /*footer { margin-top: 2rem; color: var(--muted); font-size: .9rem; }*/
     @media (min-width: 992px){
       main { display: grid; grid-template-columns: var(--nav-width) 1fr; gap: 1.5rem; align-items: start; }
+    }
+
+    /* ===== DESIGN SYSTEM ADDITIONS ===== */
+    :root {
+      --edu-primary: #1b1b53;
+      --edu-accent: #2563eb;
+      --edu-bg: #f0f4f8;
+      --edu-mono-bg: #1e293b;
+      --edu-mono-fg: #e2e8f0;
+      --edu-border: #e2e8f0;
+      --edu-muted: #64748b;
+    }
+
+    /* 1. BODY */
+    body { font-family: 'Inter', sans-serif !important; font-size: 15px; line-height: 1.65; color: #111827; }
+
+    /* 2. JUMBOTRON HERO */
+    .jumbotron { background: linear-gradient(135deg, #1b1b53 0%, #2563eb 100%) !important; border-radius: 16px !important; color: white !important; padding: 2.5rem 2rem !important; margin: 1rem auto !important; box-shadow: 0 4px 20px rgba(27,27,83,0.3) !important; backdrop-filter: none !important; }
+    .jumbotron h1 { font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .jumbotron p.lead { font-size: 1.1rem; opacity: 0.9; }
+    .jumbotron .btn-light { background: rgba(255,255,255,0.15); color: white; border: 2px solid rgba(255,255,255,0.4); border-radius: 25px; padding: 0.5rem 1.5rem; font-weight: 600; }
+    .jumbotron .btn-light:hover { background: rgba(255,255,255,0.3); }
+
+    /* 3. SECTION TITLES */
+    .section-title { background: #f0f6ff !important; border-left: 4px solid #2563eb !important; border-bottom: none !important; display: block !important; padding: 0.5rem 1rem !important; border-radius: 4px; margin-bottom: 1.25rem !important; font-size: 1.15rem; font-weight: 600; color: #1b1b53 !important; }
+
+    /* 4. CARDS */
+    .card { border: 1px solid #e2e8f0 !important; border-radius: 12px !important; box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important; background: #ffffff !important; }
+    .card:hover { transform: none !important; box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important; }
+    .card-header { background: #f8fafc !important; border-bottom: 2px solid #1b1b53 !important; border-radius: 12px 12px 0 0 !important; font-weight: 600; color: #1b1b53 !important; padding: 0.85rem 1.25rem !important; }
+
+    /* 5. SYNOP GROUP BADGES & CODE VALUES */
+    .synop-group { background: #1b1b53 !important; color: white !important; font-family: 'JetBrains Mono', monospace !important; border-radius: 6px !important; padding: 0.2rem 0.6rem !important; font-size: 0.88rem; }
+    .code-value { background: #eff6ff !important; color: #1d4ed8 !important; border-radius: 4px !important; padding: 1px 6px !important; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+    /* 6. EXAMPLE BOX */
+    .example-box { background: #f0f9ff !important; border-left: 4px solid #2563eb !important; border-radius: 0 8px 8px 0 !important; padding: 1rem !important; margin: 1rem 0 !important; }
+
+    /* 7. PRE/CODE */
+    pre { background: #1e293b !important; color: #e2e8f0 !important; border-radius: 8px !important; padding: 1.25rem !important; font-family: 'JetBrains Mono', 'Courier New', monospace !important; font-size: 0.84rem !important; }
+
+    /* 8. TABLES */
+    .table thead th { background: #1b1b53 !important; color: white !important; padding: 0.7rem 1rem !important; }
+    .table td { padding: 0.6rem 1rem !important; vertical-align: middle; }
+    .table tbody tr:nth-child(even) { background: #f8fafc; }
+    .table-responsive { border-radius: 8px; overflow: hidden; border: 1px solid #e2e8f0; }
+
+    /* 9. BADGES */
+    .badge.bg-primary { background: #1b1b53 !important; border-radius: 20px; font-size: 0.75rem; }
+    .badge.bg-success { background: #059669 !important; border-radius: 20px; font-size: 0.75rem; }
+
+    /* 10. ALERT INFO & SYNOP FORMULA */
+    .card .alert-info { background: #eff6ff !important; border-color: #2563eb !important; color: #1e3a8a !important; border-radius: 8px; }
+    .alert-info i { color: #2563eb; }
+    .synop-formula { font-family: 'JetBrains Mono', monospace; background: #1e293b; color: #7dd3fc; padding: 1rem 1.25rem; border-radius: 8px; font-size: 0.85rem; white-space: pre-wrap; word-break: break-word; display: block; margin-top: 1rem; }
+
+    /* 13. SECTION GROUP STYLING */
+    section.mb-5 { margin-top: 1.5rem !important; }
+
+    /* 14. CARD GRID EQUAL HEIGHT */
+    .card.h-100 { display: flex; flex-direction: column; }
+    .card.h-100 .card-body { flex: 1; }
+
+    /* 16. CARD-TITLE ACCENT */
+    .card-title { color: #1b1b53; font-size: 1.25rem; font-weight: 700; border-bottom: 2px solid #2563eb; padding-bottom: 0.5rem; display: inline-block; margin-bottom: 1rem; }
+
+    /* 15. MOBILE */
+    @media (max-width: 768px) {
+      .card-header { font-size: 0.95rem; }
+      .synop-group { font-size: 0.8rem; }
+      .jumbotron { padding: 1.5rem 1rem !important; }
+      .jumbotron h1 { font-size: 1.5rem; }
     }
     </style>
 </head>
@@ -864,6 +937,37 @@
             
             return false; // Prevent default link behavior
         }
+
+        // 11. PROGRESS BAR
+        const pb = document.createElement('div');
+        pb.id = 'edu-pb';
+        pb.style.cssText = 'position:fixed;top:0;left:0;height:3px;width:0%;background:#2563eb;z-index:10000;transition:width 0.1s';
+        document.body.prepend(pb);
+        window.addEventListener('scroll', function() {
+            pb.style.width = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100) + '%';
+        });
+
+        // 12. BACK-TO-TOP BUTTON
+        const btn = document.createElement('button');
+        btn.innerHTML = '↑';
+        btn.style.cssText = 'position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#1b1b53;color:white;border:none;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.2);opacity:0;transition:opacity 0.3s;z-index:9999';
+        btn.onclick = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        document.body.append(btn);
+        window.addEventListener('scroll', function() {
+            btn.style.opacity = window.scrollY > 300 ? '1' : '0';
+        });
+
+        // 10. SYNOP FORMULA: style the .lead.fw-bold paragraph inside first card-body
+        (function() {
+            var firstCardBody = document.querySelector('.card .card-body');
+            if (firstCardBody) {
+                var formulaPara = firstCardBody.querySelector('p.lead.fw-bold');
+                if (formulaPara) {
+                    formulaPara.classList.remove('lead', 'fw-bold');
+                    formulaPara.classList.add('synop-formula');
+                }
+            }
+        })();
         </script>
     <script src="auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>  

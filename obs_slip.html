@@ -292,12 +292,12 @@
     
     <form id="obsForm">
       <!-- Header -->
-      <div class="row mb-3 align-items-end">
-        <div class="col-md-3 col-lg-2">
+      <div class="row mb-2 align-items-end">
+        <div class="col-6 col-md-3 col-lg-2">
           <label class="form-label">Time (GMT)</label>
           <input type="time" id="obsTime" name="time" class="form-control" required>
         </div>
-        <div class="col-md-3 col-lg-2">
+        <div class="col-6 col-md-3 col-lg-2">
           <label class="form-label">Date</label>
           <input type="date" id="obsDate" name="date" class="form-control" required>
         </div>
@@ -305,7 +305,7 @@
           <label class="form-label">Station Indicator</label>
           <input type="text" id="stIcao" placeholder="Enter station indicator"  class="form-control" required>
         </div>
-        <div class="col-md-4 col-12 d-flex justify-content-start gap-2 mt-3 mt-md-0 text-white">
+        <div class="col-md-4 col-12 d-flex justify-content-start gap-2 mt-2 mt-md-1 text-white">
       <button type="button" id="refreshBtn" class="btn btn-success custom-btn">
           <i class="fas fa-plus"></i> New Observation
       </button>
@@ -316,7 +316,7 @@
       </div>
 
       <!-- a) CLOUDS -->
-      <div class="card mb-3">
+      <div class="card mb-2">
         <div class="card-header bg-primary text-white" data-bs-toggle="collapse" data-bs-target="#cloudsSection" style="cursor:pointer;">
           a) CLOUDS
         </div>
@@ -392,45 +392,31 @@
             </table>
           </div>
 
-          <div class="row mb-3">
-            <div class="col-md-3 col-12">
-              <label>Cloud Searchlight Alidade Reading (°)</label>
-              <input name="alidade" class="form-control" placeholder="Alidade Reading">
-            </div>
-            <div class="col-md-2 col-6">
-              <label>Rainfall (mm)</label>
-              <input name="rainfall" class="form-control" placeholder="actual rainfall">
-            </div>
-            <div class="col-md-2 col-6">
-              <label>W/Rainfall (mm)</label>
-              <input name="w_rf" class="form-control" placeholder="weekly rainfall">
-            </div>
-            <div class="col-md-2 col-6">
-              <label>G/Min</label>
-              <input name="g_min" class="form-control" placeholder="G/MIN reading">
-            </div>          
-          </div>
+
         </div>
       </div>
 
       <!-- b) SCREEN -->
-      <div class="card mb-3">
+      <div class="card mb-2">
         <div class="card-header bg-success text-white" data-bs-toggle="collapse" data-bs-target="#screenSection" style="cursor:pointer;">
           b) SCREEN
         </div>
         <div id="screenSection" class="collapse show card-body">
-          <div class="row mb-3">
+          <div class="row mb-2">
             <div class="col-md-2 col-6"><label>Dry Bulb</label><input name="dry_bulb" class="form-control" placeholder="DB reading"></div>
             <div class="col-md-2 col-6"><label>Wet Bulb</label><input name="wet_bulb" class="form-control" placeholder="WB reading"></div>
+            <div class="col-md-2 col-6"><label>Pr. As Read (mb)</label><input id="pr_read" name="pr_read" type="number" step="0.1" class="form-control" placeholder="enter pressure as read"></div>
+            <div class="col-md-2 col-6"><label>Correction (mb)</label><input id="correction" name="correction" type="number" step="0.1" class="form-control" placeholder="enter correction"></div>            
+           
+            <div class="col-md-2 col-6"><label>Dew Point</label><input name="dew_point" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>R/H(%)</label><input name="r_h" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>QFE (mb)</label><input id="qfe" name="qfe" class="form-control" placeholder="auto calculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>QNH (mb)</label><input id="qnh" name="qnh" class="form-control" placeholder="enter QNH (mb)"></div>
+            <div class="col-md-2 col-6"><label>QNE (gpm)</label><input id="qne" name="qne" class="form-control" placeholder="geopotential height"></div>
           <div class="col-md-2 col-6">
             <label>W.B.depresion</label>
             <input id="wb_dep" name="wb_dep" class="form-control" placeholder="w/b depresion" readonly style="background-color:#f8f9fa; cursor:not-allowed;">
-          </div>            
-            <div class="col-md-2 col-6"><label>Dew Point</label><input name="dew_point" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-6"><label>R/H(%)</label><input name="r_h" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-
-          </div>
-          <div class="row mb-2">
+          </div>             
             <div class="col-md-2 col-6"><label>Max Temp</label><input name="max_temp" class="form-control" placeholder="Tx reading"></div>
             <div class="col-md-2 col-6"><label>Min Temp</label><input name="min_temp" class="form-control" placeholder="Tn reading"></div>            
             <div class="col-md-2 col-6">
@@ -450,7 +436,7 @@
         </div>
       </div>
       
-      <!-- d) OFFICE -->
+      <!-- d) OFFICE
       <div class="card mb-3">
         <div class="card-header bg-info text-white" data-bs-toggle="collapse" data-bs-target="#officeSection" style="cursor:pointer;">
           d) OFFICE
@@ -464,21 +450,22 @@
             <div class="col-md-2 col-6"><label>QNE (gpm)</label><input id="qne" name="qne" class="form-control" placeholder="geopotential height"></div>
           </div>
         </div>
-      </div>      
+      </div> 
+    -->     
 
       <!-- c) OUTDOOR -->
-      <div class="card mb-3">
+      <div class="card mb-2">
         <div class="card-header bg-warning" data-bs-toggle="collapse" data-bs-target="#outdoorSection" style="cursor:pointer;">
           c) OUTDOOR
         </div>
         <div id="outdoorSection" class="collapse show card-body">
-          <div class="row mb-3">
+          <div class="row mb-0">
             <div class="col-md-2 col-6"><label>Visibility</label><input name="visibility" class="form-control" placeholder="visibility(m)"></div>
             <div class="col-md-2 col-6"><label>Wind (kts)</label><input name="wind" class="form-control" placeholder="dddff(kt)"></div>
             <div class="col-md-2 col-6"><label>Present Weather</label><input name="weather" class="form-control" placeholder="enter present wx"></div>
-            <div class="col-md-1 col-6"><label>wwCode</label><input name="ww" class="form-control" placeholder="ww"></div>
+            <div class="col-md-2 col-6"><label>wwCode</label><input name="ww" class="form-control" placeholder="ww"></div>
             <div class="col-md-2 col-6"><label>Past Weather</label><input name="r_wx" class="form-control" placeholder="enter past wx"></div>
-            <div class="col-md-1 col-6"><label>W1W2Code</label><input name="w1w2" class="form-control" placeholder="W1W2"></div>
+            <div class="col-md-2 col-6"><label>W1W2Code</label><input name="w1w2" class="form-control" placeholder="W1W2"></div>
             <div class="row mb-1">
             <div class="col-md-3 col-6">
               <label>Vertical Visibility</label>
@@ -491,17 +478,34 @@
 
 
       <!-- e) ENCLOSURE -->
-      <div class="card mb-3">
+      <div class="card mb-2">
         <div class="card-header bg-secondary text-white" data-bs-toggle="collapse" data-bs-target="#enclosureSection" style="cursor:pointer;">
           e) ENCLOSURE
         </div>
         <div id="enclosureSection" class="collapse show card-body">
           <div class="row mb-2">
-            <div class="col-md-3 col-6"><label>E/Pan (+/- Cups)</label><input name="evap_pan" class="form-control" placeholder="enter No.cup(s)(+/-)"></div>
+            <!-- <div class="col-md-3 col-12">
+              <label>Cloud Searchlight Alidade Reading (°)</label>
+              <input name="alidade" class="form-control" placeholder="Alidade Reading">
+            </div>
+          -->
+            <div class="col-md-2 col-6">
+              <label>Rainfall (mm)</label>
+              <input name="rainfall" class="form-control" placeholder="actual rainfall">
+            </div>
+            <div class="col-md-2 col-6">
+              <label>W/Rainfall (mm)</label>
+              <input name="w_rf" class="form-control" placeholder="weekly rainfall">
+            </div>
+            <div class="col-md-2 col-6"><label>E/Pan (+/- Cups)</label><input name="evap_pan" class="form-control" placeholder="enter No.cup(s)(+/-)"></div>
+            <div class="col-md-2 col-6"><label>W/Run As read</label><input name="wind_run" class="form-control" placeholder="enter W/R as Read"></div>            
             <div class="col-md-2 col-6"><label>Evaporation(mm)</label><input name="e_p" class="form-control" placeholder="E" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-3 col-6"><label>W/Run As read</label><input name="wind_run" class="form-control" placeholder="enter W/R as Read"></div>
             <div class="col-md-2 col-6"><label>W/R(km/day)</label><input name="w_run" class="form-control" placeholder="W/R" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-12"><label>Gunn-Bellani (Reading)</label><input name="gunn_bellani" class="form-control" placeholder="enter Gunn-Bellani Reading"></div>
+            <div class="col-md-2 col-6">
+              <label>G/Min</label>
+              <input name="g_min" class="form-control" placeholder="G/MIN reading">
+            </div> 
+            <div class="col-md-2 col-6"><label>Gunn-Bellani (R)</label><input name="gunn_bellani" class="form-control" placeholder="enter Gunn-Bellani Reading"></div>
           </div>
         </div>
       </div>
