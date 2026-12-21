@@ -231,6 +231,20 @@
     font-size: 1.05rem;
     letter-spacing: 0.5px;
   }
+/* Automatically calculated fields */
+.calculated-field {
+    background-color: #e2f0d9 !important;  
+    color: #e90e2b !important;
+    font-weight: bold;
+    border: 1px solid #a3c293;
+    cursor: not-allowed;
+}
+
+/* Placeholder text for calculated fields */
+.calculated-field::placeholder {
+    color: #56804b !important;
+    opacity: 1;
+}  
 
       /* Smaller screens */
     @media (max-width: 768px) {
@@ -405,14 +419,14 @@
             <div class="col-md-2 col-6"><label>Wet Bulb</label><input name="wet_bulb" class="form-control" placeholder="WB reading"></div>
             <div class="col-md-2 col-6"><label>Pr. As Read (mb)</label><input id="pr_read" name="pr_read" type="number" step="0.1" class="form-control" placeholder="enter pressure as read"></div>
             <div class="col-md-2 col-6"><label>Correction (mb)</label><input id="correction" name="correction" type="number" step="0.1" class="form-control" placeholder="enter correction"></div>
-            <div class="col-md-2 col-6"><label>Dew Point</label><input name="dew_point" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-6"><label>R/H(%)</label><input name="r_h" class="form-control" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-6"><label>QFE (mb)</label><input id="qfe" name="qfe" class="form-control" placeholder="auto calculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-6"><label>QNH (mb)</label><input id="qnh" name="qnh" class="form-control" placeholder="enter QNH (mb)"></div>
-            <div class="col-md-2 col-6"><label>QNE (gpm)</label><input id="qne" name="qne" class="form-control" placeholder="geopotential height"></div>
+            <div class="col-md-2 col-6"><label>Dew Point</label><input name="dew_point" class="form-control calculated-field" placeholder="autocalculated" readonly style="background-color:#f8f8fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>R/H(%)</label><input name="r_h" class="form-control calculated-field" placeholder="autocalculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>QFE (mb)</label><input id="qfe" name="qfe" class="form-control calculated-field" placeholder="auto calculated" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>QNH (mb)</label><input id="qnh" name="qnh" class="form-control calculated-field" placeholder="enter QNH (mb)"></div>
+            <div class="col-md-2 col-6"><label>QNE (gpm)</label><input id="qne" name="qne" class="form-control calculated-field" placeholder="geopotential height"></div>
           <div class="col-md-2 col-6">
             <label>W.B.depresion</label>
-            <input id="wb_dep" name="wb_dep" class="form-control" placeholder="w/b depresion" readonly style="background-color:#f8f9fa; cursor:not-allowed;">
+            <input id="wb_dep" name="wb_dep" class="form-control calculated-field" placeholder="w/b depresion" readonly style="background-color:#f8f9fa; cursor:not-allowed;">
           </div>             
             <div class="col-md-2 col-6"><label>Max Temp</label><input name="max_temp" class="form-control" placeholder="Tx reading"></div>            
             <div class="col-md-2 col-6">
@@ -494,8 +508,8 @@
             </div>
             <div class="col-md-2 col-6"><label>E/Pan (+/- Cups)</label><input name="evap_pan" class="form-control" placeholder="enter No.cup(s)(+/-)"></div>
             <div class="col-md-2 col-6"><label>W/Run As read</label><input name="wind_run" class="form-control" placeholder="enter W/R as Read"></div>            
-            <div class="col-md-2 col-6"><label>Evaporation(mm)</label><input name="e_p" class="form-control" placeholder="E" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
-            <div class="col-md-2 col-6"><label>W/R(km/day)</label><input name="w_run" class="form-control" placeholder="W/R" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>Evaporation(mm)</label><input name="e_p" class="form-control calculated-field" placeholder="E" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
+            <div class="col-md-2 col-6"><label>W/R(km/day)</label><input name="w_run" class="form-control calculated-field" placeholder="W/R" readonly style="background-color:#f8f9fa; cursor:not-allowed;"></div>
             <div class="col-md-2 col-6">
               <label>G/Min</label>
               <input name="g_min" class="form-control" placeholder="G/MIN reading">
