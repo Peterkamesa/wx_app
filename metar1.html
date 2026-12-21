@@ -1158,6 +1158,7 @@ async function deleteDatabaseReport(reportId) {
     }
     
         // Clear all reports from database
+        /*
         async function clearDatabaseReports() {
             if (!confirm("Are you sure you want to delete ALL METAR reports from the database?")) return;
             
@@ -1177,6 +1178,7 @@ async function deleteDatabaseReport(reportId) {
                 alert('Error clearing reports: ' + error.message);
             }
         }
+            */
 async function deleteMetarReport(reportId) {
     if (!confirm("Are you sure you want to delete this METAR report?")) return;
     
